@@ -1,3 +1,5 @@
+import Foundation
+
 /// iOS-compatible settings storage for the imported Madeira Steam code.
 /// Values are kept in this app's preferences rather than Madeira's full desktop
 /// Documents/madeira.cfg, which contains settings for unrelated desktop features.
