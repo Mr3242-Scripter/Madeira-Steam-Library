@@ -209,6 +209,7 @@ struct GameRowView: View {
         let pct = Int(job.progress.fraction * 100)
         switch job.progress.phase {
         case .preparing: return "Preparing…"
+        case .checking: return "Checking…"
         case .downloading: return "Downloading \(pct)%"
         case .finishing: return "Finishing…"
         }
