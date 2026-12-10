@@ -53,6 +53,7 @@ fetch_steam "Library/SteamLibraryFetcher.swift" "SteamCore/Library/SteamLibraryF
 
 # --- Depot download / decrypt / install record ---
 fetch_steam "Content/DepotDownloader.swift" "SteamCore/Content/DepotDownloader.swift"
+fetch_steam "Content/SteamLANPeer.swift" "SteamCore/Content/SteamLANPeer.swift"
 fetch_steam "Content/DepotManifest.swift" "SteamCore/Content/DepotManifest.swift"
 fetch_steam "Content/ContentDecryptor.swift" "SteamCore/Content/ContentDecryptor.swift"
 fetch_steam "Install/AppManifestWriter.swift" "SteamCore/Install/AppManifestWriter.swift"
