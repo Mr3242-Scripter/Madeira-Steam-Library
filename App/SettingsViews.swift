@@ -8,10 +8,7 @@ struct SteamSettingsView: View {
     @StateObject private var audio = SilentBackgroundAudioController()
     @StateObject private var downloads = SteamDownloadService.shared
 
-    @State private var account = ""
-    @State private var password = ""
-    @State private var guardCode = ""
-    @State private var useQR = false
+    @State private var showSteamSignIn = false
     @State private var confirmFactoryReset = false
 
     var body: some View {
@@ -29,69 +26,10 @@ struct SteamSettingsView: View {
                             model.signOut()
                         }
                     } else {
-                        Picker("Sign-in method", selection: $useQR) {
-                            Text("Password").tag(false)
-                            Text("QR code").tag(true)
-                        }
-                        .pickerStyle(.segmented)
-
-                        if useQR {
-                            Button {
-                                model.beginQR()
-                            } label: {
-                                Label("Start QR sign-in", systemImage: "qrcode")
-                            }
-
-                            if let image = model.qrImage {
-                                Image(uiImage: image)
-                                    .resizable()
-                                    .interpolation(.none)
-                                    .scaledToFit()
-                                    .frame(maxWidth: 240, maxHeight: 240)
-                                    .frame(maxWidth: .infinity)
-                            }
-
-                            if let link = model.qrLink {
-                                ShareLink(item: link) {
-                                    Label("Open sign-in link", systemImage: "arrow.up.right.square")
-                                }
-                            }
-                        } else {
-                            TextField("Steam account name", text: $account)
-                                .textInputAutocapitalization(.never)
-                                .autocorrectionDisabled()
-
-                            SecureField("Password", text: $password)
-
-                            Button("Sign in") {
-                                let submitted = password
-                                password = ""
-                                model.signIn(account: account, password: submitted)
-                            }
-                            .disabled(
-                                account.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                                || password.isEmpty
-                                || model.signInBusy
-                            )
-                        }
-
-                        if model.guardPrompt != nil {
-                            SecureField("Steam Guard code", text: $guardCode)
-                                .textInputAutocapitalization(.characters)
-
-                            Button("Submit code") {
-                                let submitted = guardCode
-                                guardCode = ""
-                                model.submitGuardCode(submitted)
-                            }
-                            .disabled(
-                                guardCode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                                || model.signInBusy
-                            )
-                        }
-
-                        if model.signInBusy {
-                            ProgressView("Connecting to Steam…")
+                        Button {
+                            showSteamSignIn = true
+                        } label: {
+                            Label("Sign in to Steam", systemImage: "person.crop.circle")
                         }
 
                         if let error = model.signInError {
@@ -99,6 +37,10 @@ struct SteamSettingsView: View {
                                 .foregroundStyle(.red)
                                 .font(.footnote)
                         }
+
+                        Text("Sign-in is handled by Madeira's original Steam authentication screen, including Steam Guard approval and QR sign-in.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -215,6 +157,9 @@ struct SteamSettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .sheet(isPresented: $showSteamSignIn) {
+                SteamSignInView()
+            }
             .confirmationDialog(
                 "Erase all app data?",
                 isPresented: $confirmFactoryReset,

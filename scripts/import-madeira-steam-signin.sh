@@ -29,6 +29,7 @@ fetch_steam() {
 
 # --- Sign-in ---
 fetch_steam "SteamSignIn.swift" "SteamSignIn/SteamSignIn.swift"
+fetch_steam "SteamSignInView.swift" "SteamSignIn/SteamSignInView.swift"
 fetch_steam "Auth/SteamAuthAPI.swift" "SteamSignIn/Auth/SteamAuthAPI.swift"
 fetch_steam "Auth/SteamCredentialAuth.swift" "SteamSignIn/Auth/SteamCredentialAuth.swift"
 fetch_steam "Auth/SteamQRAuth.swift" "SteamSignIn/Auth/SteamQRAuth.swift"
